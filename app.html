@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Tracker — App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="logo-compact">ETPL-TM</div>
+      </div>
+
+      <nav class="nav">
+        <button data-page="overview" class="nav-item active">Overview</button>
+        <button data-page="tasks" class="nav-item">Task</button>
+        <button data-page="team" class="nav-item">Your Team</button>
+        <button data-page="messages" class="nav-item">Message</button>
+        <button data-page="settings" class="nav-item">Settings</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="currentUserShort">—</div>
+        <button id="logoutBtn" class="btn small ghost">Logout</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="pageTitle">Overview</h2>
+          <div class="search-box">
+            <input id="globalSearch" placeholder="Search tasks, users, tags..." />
+            <button id="clearSearch" title="Clear">✕</button>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div id="currentUserFull" class="user-pill">—</div>
+        </div>
+      </header>
+
+      <section class="content" id="contentArea">
+        <!-- Overview -->
+        <div id="page-overview" class="page active">
+          <div class="cards-row">
+            <div class="card small">
+              <h3>All Tasks</h3>
+              <div id="statAll">0</div>
+            </div>
+            <div class="card small">
+              <h3>Pending</h3>
+              <div id="statPending">0</div>
+            </div>
+            <div class="card small">
+              <h3>Completed</h3>
+              <div id="statDone">0</div>
+            </div>
+            <div class="card small">
+              <h3>Team</h3>
+              <div id="statTeam">0</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Your Team & Managers</h3>
+            <div id="teamGrid" class="team-grid"></div>
+          </div>
+        </div>
+
+        <!-- Tasks page -->
+        <div id="page-tasks" class="page">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>All Tasks</h3>
+              <div class="panel-controls">
+                <select id="filterProject"><option value="all">All Projects</option></select>
+                <select id="filterStatus"><option value="all">All Status</option><option value="todo">To Do</option><option value="inprogress">In Progress</option><option value="done">Done</option></select>
+                <select id="sortBy"><option value="created">Sort: Created</option><option value="deadline">Deadline</option><option value="priority">Priority</option></select>
+                <button id="btnNewTask" class="btn primary">Create Task</button>
+                <button id="btnImport" class="btn ghost">Import Demo</button>
+              </div>
+            </div>
+
+            <div class="tasks-layout">
+              <div class="tasks-left">
+                <div id="taskList" class="task-list"></div>
+              </div>
+
+              <div class="tasks-right">
+                <h4>Kanban</h4>
+                <div class="kanban">
+                  <div class="col" data-status="todo"><h5>To Do</h5><div id="col-todo" class="kanban-col"></div></div>
+                  <div class="col" data-status="inprogress"><h5>In Progress</h5><div id="col-inprogress" class="kanban-col"></div></div>
+                  <div class="col" data-status="done"><h5>Done</h5><div id="col-done" class="kanban-col"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team page -->
+        <div id="page-team" class="page">
+          <div class="panel">
+            <h3>Team Members</h3>
+            <div id="teamList" class="team-grid large"></div>
+          </div>
+        </div>
+
+        <!-- Messages / Settings placeholders -->
+        <div id="page-messages" class="page"><div class="panel"><h3>Messages</h3><p class="muted">Messaging demo (placeholder)</p></div></div>
+        <div id="page-settings" class="page"><div class="panel"><h3>Settings</h3><p class="muted">Settings (placeholder)</p></div></div>
+
+      </section>
+
+      <footer class="footer">Task Tracker — Demo • Local demo using LocalStorage</footer>
+    </div>
+  </div>
+
+  <!-- MODAL: Create/Edit Task -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modalTitle">Create Task</h3>
+      <div class="form-row">
+        <div class="field"><label>Title</label><input id="taskTitle" /></div>
+        <div class="field"><label>Project</label><select id="taskProject"></select></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Assignee</label><input id="taskAssignee" placeholder="Assignee name" /></div>
+        <div class="field"><label>Priority</label><select id="taskPriority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="field" style="flex:1"><label>Deadline</label><input id="taskDeadline" type="date" /></div>
+        <div class="field" style="width:140px"><label>Status</label><select id="taskStatus"><option value="todo">To Do</option><option value="inprogress">In Progress</option><option value="done">Done</option></select></div>
+      </div>
+      <div class="field"><label>Description</label><textarea id="taskDesc" rows="4"></textarea></div>
+
+      <div class="modal-actions">
+        <button id="closeModal" class="btn ghost">Cancel</button>
+        <button id="saveTask" class="btn primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

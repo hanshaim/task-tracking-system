@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Task Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-auth">
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="logo">ETPL-TM</div>
+        <h1>Войти в Task Tracker</h1>
+        <p class="muted">Управляй задачами команды быстро и удобно</p>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label>Имя пользователя</label>
+        <input id="loginUsername" type="text" placeholder="username" required>
+        <label>Пароль</label>
+        <input id="loginPassword" type="password" placeholder="••••••" required>
+
+        <div class="auth-actions">
+          <button type="submit" class="btn primary">Войти</button>
+          <a href="register.html" class="btn ghost">Регистрация</a>
+        </div>
+      </form>
+
+      <div class="help muted">Демо использует локальное хранилище. Зарегистрируй аккаунт и войди.</div>
+    </div>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
+
